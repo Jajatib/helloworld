@@ -29,10 +29,18 @@ jobs:
         run: |
           docker build -t ${{ secrets.AZURE_ACR_NAME }}.azurecr.io/${{ secrets.IMAGE_NAME }}:latest .
           
-      - name: Trivy Action
+      - name: Run Trivy vulnerability scanner
         uses: lazy-actions/gitrivy@v3
         with:
-          token: ${{ secrets.GITHUB_TOKEN }} 
+          token: ${{ secrets.GITHUB_TOKEN }}
+          image: ${{ secrets.AZURE_ACR_NAME }}.azurecr.io/${{ secrets.IMAGE_NAME }}:latest
+          trivy_version: latest
+          severity: HIGH,CRITICAL
+          vuln_type: os,library
+          ignore_unfixed: false
+          issue_title: Security Alert
+          issue_label: trivy,vulnerability
+          fail_on_vulnerabilities: false
 
       - name: Push Docker image to ACR
         run: |
