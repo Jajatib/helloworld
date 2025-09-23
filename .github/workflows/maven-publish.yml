@@ -28,6 +28,9 @@ jobs:
       - name: Build Docker image
         run: |
           docker build -t ${{ secrets.AZURE_ACR_NAME }}.azurecr.io/${{ secrets.IMAGE_NAME }}:latest .
+          
+      - name: Trivy Action
+        uses: lazy-actions/gitrivy@v3
 
       - name: Push Docker image to ACR
         run: |
