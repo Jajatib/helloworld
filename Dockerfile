@@ -5,7 +5,7 @@ FROM openjdk:17-jdk-slim
 WORKDIR /app
 
 # Copy the Java source file into the container
-COPY HelloWorld.java .
+COPY src/main/java/HelloWorld.java .
 
 # Compile the Java application
 RUN javac HelloWorld.java
