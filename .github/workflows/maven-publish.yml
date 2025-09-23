@@ -31,6 +31,8 @@ jobs:
           
       - name: Trivy Action
         uses: lazy-actions/gitrivy@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }} 
 
       - name: Push Docker image to ACR
         run: |
