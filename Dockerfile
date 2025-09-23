@@ -1,3 +1,4 @@
+# Dockerfile to build the image out of test Java application code
 # Use a base OpenJDK image
 FROM openjdk:17-jdk-slim
 
