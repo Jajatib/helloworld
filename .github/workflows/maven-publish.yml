@@ -7,7 +7,7 @@ on:
 
 jobs:
   build-and-push:
-    runs-on: [self-hosted,Linux,dev-build-runner]
+    runs-on: self-hosted
 
     steps:
       - name: Checkout code
